@@ -1,13 +1,30 @@
 import { motion } from 'framer-motion'
 import { Image } from 'lucide-react'
 
+const getGalleryCardClass = (index, total) => {
+  const baseClass = 'glass-card group overflow-hidden rounded-[1.5rem] p-3 lg:col-span-2'
+  const lastRowCount = total % 3
+  const isLastItem = index === total - 1
+  const isFirstItemInLastRow = index === total - lastRowCount
+
+  if (lastRowCount === 1 && isLastItem) {
+    return `${baseClass} lg:col-start-3`
+  }
+
+  if (lastRowCount === 2 && isFirstItemInLastRow) {
+    return `${baseClass} lg:col-start-2`
+  }
+
+  return baseClass
+}
+
 function Gallery({ photos }) {
   return (
     <section id="gallery" className="section-shell">
       <p className="section-kicker">Sweet Moments</p>
       <h2 className="section-title">Moments With You</h2>
 
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {photos.map((photo, index) => (
           <motion.figure
             key={photo.title}
@@ -16,7 +33,7 @@ function Gallery({ photos }) {
             whileHover={{ y: -6, scale: 1.02 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: index * 0.05 }}
-            className="glass-card group overflow-hidden rounded-[1.5rem] p-3"
+            className={getGalleryCardClass(index, photos.length)}
           >
             <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[1.15rem] border border-purple-200/70 bg-gradient-to-br from-violet-100 via-purple-100 to-pink-50">
               {photo.src ? (

@@ -31,8 +31,9 @@ function Ending() {
           Happy Birthday, Sayang
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-purple-700 sm:text-lg">
-          Thank you for being you. I hope this day feels as special as you are
-          to me.
+          Thank you for being you, for existing in my days, and for becoming
+          someone my heart is grateful for. I hope this birthday feels as gentle
+          and special as you are to me.
         </p>
         <button
           type="button"
