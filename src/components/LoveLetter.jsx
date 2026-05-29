@@ -2,11 +2,18 @@ import { motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import letterSidePhoto from '../assets/images/letter-side-photo.jpeg'
 
-function LoveLetter({ letter }) {
+const defaultCopy = {
+  kicker: 'From Me',
+  title: 'A Letter For You',
+  label: 'Love Letter',
+  imageAlt: 'Funny memory photo',
+}
+
+function LoveLetter({ copy = defaultCopy, letter }) {
   return (
     <section id="letter" className="section-shell">
-      <p className="section-kicker">From Me</p>
-      <h2 className="section-title">A Letter For You</h2>
+      <p className="section-kicker">{copy.kicker}</p>
+      <h2 className="section-title">{copy.title}</h2>
 
       <motion.div
         initial={{ opacity: 0, y: 28, scale: 0.98 }}
@@ -18,7 +25,7 @@ function LoveLetter({ letter }) {
         <div className="p-7 sm:p-10">
           <div className="mb-6 flex items-center justify-between border-b border-purple-200/70 pb-5">
             <span className="text-sm font-semibold uppercase tracking-[0.22em] text-violet-500">
-              Love Letter
+              {copy.label}
             </span>
             <Heart className="h-5 w-5 fill-violet-200 text-violet-400" />
           </div>
@@ -41,7 +48,7 @@ function LoveLetter({ letter }) {
             <div className="overflow-hidden rounded-[1.05rem] bg-violet-50">
               <img
                 src={letterSidePhoto}
-                alt="Funny memory photo"
+                alt={copy.imageAlt}
                 className="aspect-[4/5] h-full w-full object-cover"
                 loading="lazy"
               />

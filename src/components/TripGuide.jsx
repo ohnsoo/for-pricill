@@ -2,7 +2,16 @@ import { motion } from 'framer-motion'
 import { Check, Footprints, MapPinned, Sparkles } from 'lucide-react'
 import BunnyGuideCharacter from './BunnyGuideCharacter'
 
+const defaultCopy = {
+  stop: 'Stop',
+  currentStop: 'Current stop',
+  tripMap: 'Trip Map',
+  finalUnlockedMessage:
+    'You did it, Pricill. The final surprise is unlocked now.',
+}
+
 function TripGuide({
+  copy = defaultCopy,
   currentIndex,
   finalUnlocked,
   stop,
@@ -16,7 +25,7 @@ function TripGuide({
       ? 'locked'
       : stop.key
   const message = finalUnlocked
-    ? 'You did it, Pricill. The final surprise is unlocked now.'
+    ? copy.finalUnlockedMessage
     : stop.guide
 
   return (
@@ -36,7 +45,7 @@ function TripGuide({
             <div className="mb-1 flex items-center justify-between gap-3 sm:mb-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-violet-500">
                 <Footprints className="h-3.5 w-3.5" />
-                Stop {currentIndex + 1}/{totalStops}
+                {copy.stop} {currentIndex + 1}/{totalStops}
               </span>
               <Sparkles className="h-4 w-4 shrink-0 text-fuchsia-400" />
             </div>
@@ -44,7 +53,7 @@ function TripGuide({
               {message}
             </p>
             <p className="mt-1 hidden text-xs font-semibold text-purple-500 sm:block">
-              Current stop: {stop.label}
+              {copy.currentStop}: {stop.label}
             </p>
           </div>
         </div>
@@ -88,7 +97,7 @@ function TripGuide({
         <div className="mt-4 hidden rounded-2xl border border-purple-100/90 bg-white/62 p-3 sm:block">
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-500">
             <MapPinned className="h-3.5 w-3.5" />
-            Trip Map
+            {copy.tripMap}
           </div>
           <div className="grid grid-cols-6 items-start gap-1">
             {stops.map((tripStop, index) => {

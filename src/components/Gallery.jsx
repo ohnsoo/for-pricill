@@ -18,11 +18,16 @@ const getGalleryCardClass = (index, total) => {
   return baseClass
 }
 
-function Gallery({ photos }) {
+const defaultCopy = {
+  kicker: 'Sweet Moments',
+  title: 'Moments With You',
+}
+
+function Gallery({ copy = defaultCopy, photos }) {
   return (
     <section id="gallery" className="section-shell">
-      <p className="section-kicker">Sweet Moments</p>
-      <h2 className="section-title">Moments With You</h2>
+      <p className="section-kicker">{copy.kicker}</p>
+      <h2 className="section-title">{copy.title}</h2>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {photos.map((photo, index) => (

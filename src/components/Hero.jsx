@@ -8,7 +8,7 @@ const fadeIn = {
   visible: { opacity: 1, y: 0 },
 }
 
-function Hero({ fullName, hero, music }) {
+function Hero({ fullName, hero, labels = { forLabel: 'For' }, music }) {
   return (
     <section
       id="hero"
@@ -23,7 +23,7 @@ function Hero({ fullName, hero, music }) {
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white/55 px-4 py-2 text-sm font-medium text-violet-600 shadow-lg shadow-purple-200/30 backdrop-blur-md"
         >
           <Heart className="h-4 w-4 fill-violet-300 text-violet-400" />
-          For {fullName}
+          {labels.forLabel} {fullName}
         </motion.div>
 
         <LilacBouquet />
@@ -59,6 +59,7 @@ function Hero({ fullName, hero, music }) {
             <MusicControl
               audioSrc={music.audioSrc}
               audioElement={music.audioElement}
+              labels={music.labels}
               songTitle={music.songTitle}
               photos={music.photos}
             />

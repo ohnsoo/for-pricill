@@ -1,7 +1,14 @@
 import { motion } from 'framer-motion'
 import { ArrowUp, Heart } from 'lucide-react'
 
-function Ending() {
+const defaultCopy = {
+  title: 'Happy Birthday, Sayang',
+  text:
+    'Thank you for being you, for existing in my days, and for becoming someone my heart is grateful for. I hope this birthday feels as gentle and special as you are to me.',
+  button: 'Back to Top',
+}
+
+function Ending({ copy = defaultCopy }) {
   const backToTop = () => {
     document
       .getElementById('hero')
@@ -28,19 +35,17 @@ function Ending() {
           <Heart className="h-8 w-8 fill-violet-200" />
         </div>
         <h2 className="text-balance text-4xl font-bold text-purple-800 sm:text-5xl">
-          Happy Birthday, Sayang
+          {copy.title}
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-purple-700 sm:text-lg">
-          Thank you for being you, for existing in my days, and for becoming
-          someone my heart is grateful for. I hope this birthday feels as gentle
-          and special as you are to me.
+          {copy.text}
         </p>
         <button
           type="button"
           onClick={backToTop}
           className="mt-9 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-purple-200 bg-white/65 px-7 py-3 text-base font-semibold text-violet-600 shadow-lg shadow-purple-200/40 backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/80 focus:outline-none focus:ring-4 focus:ring-violet-200"
         >
-          Back to Top
+          {copy.button}
           <ArrowUp className="h-5 w-5" />
         </button>
       </motion.div>

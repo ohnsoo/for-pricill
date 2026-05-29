@@ -5,7 +5,27 @@ import { ArrowRight, Heart, Lock } from 'lucide-react'
 const getRemainingMs = (unlockAt) =>
   Math.max(unlockAt.getTime() - Date.now(), 0)
 
-const formatCountdown = (remainingMs) => {
+const defaultCopy = {
+  countdownLabels: ['Hari', 'Jam', 'Menit', 'Detik'],
+  openText: 'open it!',
+  lockedText: 'locked until birthday',
+  lockedUntil: 'Bisa dibuka pada',
+  lockedNote: 'Suratnya belum bisa dibuka. Tunggu countdown ini sampai 00.',
+  unlockedNote: 'Sekarang waktunya. Surat ini sudah bisa dibuka.',
+  ariaOpen: 'Open birthday letter',
+  ariaLocked: 'Birthday letter is locked until',
+  kicker: 'For Pricill',
+  title: 'A Little Birthday Trip',
+  paragraphs: [
+    'Dear Pricill,',
+    'I made a little birthday trip for you.',
+    'Take your time, follow the little guide, and let this page say the things my heart wants you to know.',
+    'With love, Bocil',
+  ],
+  startButton: 'Start the Trip',
+}
+
+const formatCountdown = (remainingMs, labels) => {
   const totalSeconds = Math.ceil(remainingMs / 1000)
   const days = Math.floor(totalSeconds / 86400)
   const hours = Math.floor((totalSeconds % 86400) / 3600)
@@ -13,18 +33,18 @@ const formatCountdown = (remainingMs) => {
   const seconds = totalSeconds % 60
 
   return [
-    { label: 'Hari', value: days },
-    { label: 'Jam', value: hours },
-    { label: 'Menit', value: minutes },
-    { label: 'Detik', value: seconds },
+    { label: labels[0], value: days },
+    { label: labels[1], value: hours },
+    { label: labels[2], value: minutes },
+    { label: labels[3], value: seconds },
   ]
 }
 
-function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
+function OpeningLetter({ copy = defaultCopy, onOpen, unlockAt, unlockLabel }) {
   const [isInvitationOpen, setIsInvitationOpen] = useState(false)
   const [remainingMs, setRemainingMs] = useState(() => getRemainingMs(unlockAt))
   const isUnlocked = remainingMs <= 0
-  const countdown = formatCountdown(remainingMs)
+  const countdown = formatCountdown(remainingMs, copy.countdownLabels)
 
   useEffect(() => {
     const updateRemainingTime = () => {
@@ -71,8 +91,8 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
             aria-disabled={!isUnlocked}
             aria-label={
               isUnlocked
-                ? 'Open birthday letter'
-                : `Birthday letter is locked until ${unlockLabel}`
+                ? copy.ariaOpen
+                : `${copy.ariaLocked} ${unlockLabel}`
             }
           >
             <motion.div
@@ -171,7 +191,7 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
                 ease: 'easeInOut',
               }}
             >
-              {isUnlocked ? 'open it!' : 'locked until birthday'}
+              {isUnlocked ? copy.openText : copy.lockedText}
             </motion.p>
             {!isUnlocked && (
               <motion.div
@@ -182,7 +202,7 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
               >
                 <div className="mb-3 flex items-center justify-center gap-2 text-sm font-semibold text-violet-500">
                   <Lock className="h-4 w-4" />
-                  Bisa dibuka pada {unlockLabel}
+                  {copy.lockedUntil} {unlockLabel}
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {countdown.map((item) => (
@@ -200,13 +220,13 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
                   ))}
                 </div>
                 <p className="mt-3 text-sm font-medium leading-6 text-purple-600">
-                  Suratnya belum bisa dibuka. Tunggu countdown ini sampai 00.
+                  {copy.lockedNote}
                 </p>
               </motion.div>
             )}
             {isUnlocked && (
               <p className="max-w-xs text-sm font-medium text-purple-500">
-                Sekarang waktunya. Surat ini sudah bisa dibuka.
+                {copy.unlockedNote}
               </p>
             )}
           </motion.button>
@@ -223,25 +243,15 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
               <Heart className="h-8 w-8 fill-violet-200" />
             </div>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-violet-500">
-              For Pricill
+              {copy.kicker}
             </p>
             <h1 className="mt-3 text-3xl font-bold text-purple-800 sm:text-4xl">
-              A Little Birthday Trip
+              {copy.title}
             </h1>
             <div className="mx-auto mt-6 max-w-xl space-y-4 text-left text-base leading-8 text-purple-700 sm:text-lg">
-              <p>Dear Pricill,</p>
-              <p>
-                I made a little birthday trip for you. You will not see
-                everything at once, because I want every stop to feel like a
-                small moment made only for you.
-              </p>
-              <p>
-                There are memories, a letter from me, a tiny game about us, and
-                one last message at the end. Take your time, follow the little
-                guide, and let this page say the things my heart wants you to
-                know.
-              </p>
-              <p>With love, Bocil</p>
+              {copy.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
             <motion.button
               type="button"
@@ -250,7 +260,7 @@ function OpeningLetter({ onOpen, unlockAt, unlockLabel }) {
               whileTap={{ scale: 0.98 }}
               className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-400 to-purple-500 px-8 py-3 text-base font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-purple-600 focus:outline-none focus:ring-4 focus:ring-violet-200"
             >
-              Start the Trip
+              {copy.startButton}
               <ArrowRight className="h-5 w-5" />
             </motion.button>
           </motion.div>

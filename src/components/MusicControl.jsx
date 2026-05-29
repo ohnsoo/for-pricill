@@ -134,7 +134,27 @@ function formatTime(seconds) {
   return `${minutes}:${remainingSeconds}`
 }
 
-function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
+const defaultLabels = {
+  memoryPhotoAlt: 'Memory photo',
+  pauseMusic: 'Pause music',
+  playMusic: 'Play music',
+  playPauseTitle: 'Play or pause music',
+  missingMusicTitle: 'Add love-wave-to-earth.mp3 first',
+  playing: 'music is playing',
+  tapToPlay: 'tap vinyl to play',
+  missingMusic: 'add the music file first',
+  rewind: 'Mundur 10 detik',
+  forward: 'Maju 10 detik',
+  seek: 'Atur posisi lagu',
+}
+
+function MusicControl({
+  audioSrc,
+  audioElement,
+  labels = defaultLabels,
+  songTitle,
+  photos = [],
+}) {
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
@@ -240,7 +260,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
         <div className="flex justify-center pt-8 sm:pt-10">
           <PaperPhotoFrame
             src={photos[0]}
-            alt="Memory photo 1"
+            alt={`${labels.memoryPhotoAlt} 1`}
             className="w-20 -rotate-3 sm:w-28 md:w-32"
           />
         </div>
@@ -249,8 +269,8 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
           <button
             type="button"
             onClick={toggleMusic}
-            aria-label={isPlaying ? 'Pause music' : 'Play music'}
-            title={audioSrc ? 'Play or pause music' : 'Add love-wave-to-earth.mp3 first'}
+            aria-label={isPlaying ? labels.pauseMusic : labels.playMusic}
+            title={audioSrc ? labels.playPauseTitle : labels.missingMusicTitle}
             className="rounded-full outline-none transition hover:scale-105 focus:ring-4 focus:ring-violet-200"
           >
             <VinylRecord isPlaying={isPlaying} />
@@ -263,9 +283,9 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
             <p className="text-xs text-purple-600/75">
               {audioSrc
                 ? isPlaying
-                  ? 'music is playing'
-                  : 'tap vinyl to play'
-                : 'add the music file first'}
+                  ? labels.playing
+                  : labels.tapToPlay
+                : labels.missingMusic}
             </p>
           </div>
         </div>
@@ -273,7 +293,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
         <div className="flex justify-center pt-8 sm:pt-10">
           <PaperPhotoFrame
             src={photos[1]}
-            alt="Memory photo 2"
+            alt={`${labels.memoryPhotoAlt} 2`}
             className="w-20 rotate-3 sm:w-28 md:w-32"
           />
         </div>
@@ -287,7 +307,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
           <button
             type="button"
             onClick={() => seekBy(-10)}
-            aria-label="Mundur 10 detik"
+            aria-label={labels.rewind}
             className="flex h-10 w-10 items-center justify-center rounded-full text-black transition hover:bg-purple-100 focus:outline-none focus:ring-4 focus:ring-violet-200"
           >
             <SkipBack className="h-6 w-6 fill-black" strokeWidth={3} />
@@ -295,7 +315,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
           <button
             type="button"
             onClick={toggleMusic}
-            aria-label={isPlaying ? 'Pause music' : 'Play music'}
+            aria-label={isPlaying ? labels.pauseMusic : labels.playMusic}
             className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white shadow-lg shadow-purple-200/50 transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-violet-200"
           >
             {isPlaying ? (
@@ -307,7 +327,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
           <button
             type="button"
             onClick={() => seekBy(10)}
-            aria-label="Maju 10 detik"
+            aria-label={labels.forward}
             className="flex h-10 w-10 items-center justify-center rounded-full text-black transition hover:bg-purple-100 focus:outline-none focus:ring-4 focus:ring-violet-200"
           >
             <SkipForward className="h-6 w-6 fill-black" strokeWidth={3} />
@@ -331,7 +351,7 @@ function MusicControl({ audioSrc, audioElement, songTitle, photos = [] }) {
           value={Math.min(currentTime, duration || currentTime)}
           onChange={seekTo}
           disabled={!audioSrc || !duration}
-          aria-label="Atur posisi lagu"
+          aria-label={labels.seek}
           className="h-1 flex-1 cursor-pointer accent-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
         />
         <span className="w-10 text-left text-xs font-semibold text-purple-700">

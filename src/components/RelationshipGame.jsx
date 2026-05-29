@@ -3,17 +3,38 @@ import confetti from 'canvas-confetti'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Check, Heart, RotateCcw, Sparkles, X } from 'lucide-react'
 
-function RelationshipGame({ game, onComplete }) {
+const defaultCopy = {
+  sectionKicker: 'Mini Game',
+  panelKicker: 'Our Little Quiz',
+  panelTitle: 'Every answer is still about you.',
+  questionsLabel: 'Questions',
+  heartsLabel: 'Hearts',
+  readyTitle: 'Ready, Pricill?',
+  readyText:
+    'A few tiny questions, a few sweet answers, and one little reminder from me.',
+  startButton: 'Start the Game',
+  finalScore: 'Final Score',
+  heartsSuffix: 'hearts',
+  playAgain: 'Play Again',
+  questionLabel: 'Question',
+  ofLabel: 'of',
+  seeResult: 'See Result',
+  nextQuestion: 'Next Question',
+}
+
+function RelationshipGame({ copy = defaultCopy, game, onComplete }) {
   const questions = game.questions
   const totalQuestions = questions.length
   const [hasStarted, setHasStarted] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [selectedAnswer, setSelectedAnswer] = useState('')
+  const [selectedAnswerIndex, setSelectedAnswerIndex] = useState(null)
   const [score, setScore] = useState(0)
   const [isFinished, setIsFinished] = useState(false)
 
   const currentQuestion = questions[currentIndex]
-  const hasAnswered = selectedAnswer !== ''
+  const selectedAnswer =
+    selectedAnswerIndex === null ? '' : currentQuestion.answers[selectedAnswerIndex]
+  const hasAnswered = selectedAnswerIndex !== null
   const selectedIsCorrect = selectedAnswer === currentQuestion.correctAnswer
   const progress = isFinished
     ? 100
@@ -22,7 +43,7 @@ function RelationshipGame({ game, onComplete }) {
   const resetGame = () => {
     setHasStarted(true)
     setCurrentIndex(0)
-    setSelectedAnswer('')
+    setSelectedAnswerIndex(null)
     setScore(0)
     setIsFinished(false)
   }
@@ -48,12 +69,12 @@ function RelationshipGame({ game, onComplete }) {
     })
   }
 
-  const chooseAnswer = (answer) => {
+  const chooseAnswer = (answer, answerIndex) => {
     if (hasAnswered) {
       return
     }
 
-    setSelectedAnswer(answer)
+    setSelectedAnswerIndex(answerIndex)
 
     if (answer === currentQuestion.correctAnswer) {
       setScore((currentScore) => currentScore + 1)
@@ -74,12 +95,12 @@ function RelationshipGame({ game, onComplete }) {
     }
 
     setCurrentIndex((index) => index + 1)
-    setSelectedAnswer('')
+    setSelectedAnswerIndex(null)
   }
 
   return (
     <section id="game" className="section-shell scroll-mt-8">
-      <p className="section-kicker">Mini Game</p>
+      <p className="section-kicker">{copy.sectionKicker}</p>
       <h2 className="section-title">{game.title}</h2>
 
       <motion.div
@@ -100,10 +121,10 @@ function RelationshipGame({ game, onComplete }) {
                   <Heart className="h-7 w-7 fill-violet-200" />
                 </div>
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-500">
-                  Our Little Quiz
+                  {copy.panelKicker}
                 </p>
                 <h3 className="mt-3 text-3xl font-bold leading-tight text-purple-800 sm:text-4xl">
-                  Every answer is still about you.
+                  {copy.panelTitle}
                 </h3>
                 <p className="mt-5 text-base leading-8 text-purple-700">
                   {game.intro}
@@ -116,7 +137,7 @@ function RelationshipGame({ game, onComplete }) {
                     {totalQuestions}
                   </p>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-violet-500">
-                    Questions
+                    {copy.questionsLabel}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-white/75 bg-white/65 p-4 shadow-sm">
@@ -124,7 +145,7 @@ function RelationshipGame({ game, onComplete }) {
                     {score}
                   </p>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-violet-500">
-                    Hearts
+                    {copy.heartsLabel}
                   </p>
                 </div>
               </div>
@@ -142,11 +163,10 @@ function RelationshipGame({ game, onComplete }) {
                   <Sparkles className="h-9 w-9" />
                 </motion.div>
                 <h3 className="text-2xl font-bold text-purple-800 sm:text-3xl">
-                  Ready, Pricill?
+                  {copy.readyTitle}
                 </h3>
                 <p className="mt-4 max-w-md text-base leading-8 text-purple-700">
-                  A few tiny questions, a few sweet answers, and one little
-                  reminder from me.
+                  {copy.readyText}
                 </p>
                 <motion.button
                   type="button"
@@ -155,7 +175,7 @@ function RelationshipGame({ game, onComplete }) {
                   whileTap={{ scale: 0.98 }}
                   className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-400 to-purple-500 px-8 py-3 text-base font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-purple-600 focus:outline-none focus:ring-4 focus:ring-violet-200"
                 >
-                  Start the Game
+                  {copy.startButton}
                   <ArrowRight className="h-5 w-5" />
                 </motion.button>
               </div>
@@ -171,10 +191,10 @@ function RelationshipGame({ game, onComplete }) {
                   <Heart className="h-11 w-11 fill-violet-300" />
                 </div>
                 <p className="text-sm font-semibold uppercase tracking-[0.22em] text-violet-500">
-                  Final Score
+                  {copy.finalScore}
                 </p>
                 <h3 className="mt-3 text-3xl font-bold text-purple-800 sm:text-4xl">
-                  {score}/{totalQuestions} hearts
+                  {score}/{totalQuestions} {copy.heartsSuffix}
                 </h3>
                 <p className="mt-5 max-w-xl text-balance text-lg font-semibold leading-8 text-purple-800 sm:text-xl">
                   {game.finalMessage}
@@ -187,7 +207,7 @@ function RelationshipGame({ game, onComplete }) {
                   className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-purple-200/80 bg-white/80 px-7 py-3 text-base font-semibold text-purple-700 shadow-lg shadow-purple-200/40 transition hover:bg-violet-50 focus:outline-none focus:ring-4 focus:ring-violet-200"
                 >
                   <RotateCcw className="h-5 w-5" />
-                  Play Again
+                  {copy.playAgain}
                 </motion.button>
               </motion.div>
             ) : (
@@ -195,9 +215,12 @@ function RelationshipGame({ game, onComplete }) {
                 <div className="mb-7">
                   <div className="mb-3 flex items-center justify-between gap-4 text-sm font-semibold text-purple-700">
                     <span>
-                      Question {currentIndex + 1} of {totalQuestions}
+                      {copy.questionLabel} {currentIndex + 1} {copy.ofLabel}{' '}
+                      {totalQuestions}
                     </span>
-                    <span>{score} hearts</span>
+                    <span>
+                      {score} {copy.heartsSuffix}
+                    </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-purple-100">
                     <motion.div
@@ -223,8 +246,8 @@ function RelationshipGame({ game, onComplete }) {
                     </h3>
 
                     <div className="mt-7 grid gap-3">
-                      {currentQuestion.answers.map((answer) => {
-                        const isSelected = selectedAnswer === answer
+                      {currentQuestion.answers.map((answer, answerIndex) => {
+                        const isSelected = selectedAnswerIndex === answerIndex
                         const isCorrectAnswer =
                           answer === currentQuestion.correctAnswer
                         const showCorrectAnswer = hasAnswered && isCorrectAnswer
@@ -235,7 +258,7 @@ function RelationshipGame({ game, onComplete }) {
                           <motion.button
                             key={answer}
                             type="button"
-                            onClick={() => chooseAnswer(answer)}
+                            onClick={() => chooseAnswer(answer, answerIndex)}
                             disabled={hasAnswered}
                             whileHover={!hasAnswered ? { scale: 1.01 } : {}}
                             whileTap={!hasAnswered ? { scale: 0.99 } : {}}
@@ -292,8 +315,8 @@ function RelationshipGame({ game, onComplete }) {
                           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-400 to-purple-500 px-7 py-3 text-base font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-purple-600 focus:outline-none focus:ring-4 focus:ring-violet-200 disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           {currentIndex === totalQuestions - 1
-                            ? 'See Result'
-                            : 'Next Question'}
+                            ? copy.seeResult
+                            : copy.nextQuestion}
                           <ArrowRight className="h-5 w-5" />
                         </motion.button>
                       </div>

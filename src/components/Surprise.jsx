@@ -5,7 +5,24 @@ import { Gift, Heart, Lock, Sparkles } from 'lucide-react'
 import BirthdayCake from './BirthdayCake'
 import SurpriseBalloons from './SurpriseBalloons'
 
-function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) {
+const defaultCopy = {
+  sectionKicker: 'One More Thing',
+  sectionTitle: 'One More Surprise',
+  lockedKicker: 'Locked',
+  lockedText: 'Finish the mini game to unlock this surprise.',
+  openButton: 'Open the Last Message',
+  finalStopNote: 'This is the final stop of the trip.',
+  finalMessageLabel: 'Final Message',
+  badges: ['Loved', 'Celebrated', 'Special'],
+}
+
+function Surprise({
+  copy = defaultCopy,
+  isLocked = false,
+  finalSurprise,
+  message,
+  onRevealEnding,
+}) {
   const [isOpen, setIsOpen] = useState(false)
   const revealedMessageRef = useRef(null)
   const content = finalSurprise ?? {
@@ -61,8 +78,8 @@ function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) 
 
   return (
     <section id="surprise" className="section-shell scroll-mt-8">
-      <p className="section-kicker">One More Thing</p>
-      <h2 className="section-title">One More Surprise</h2>
+      <p className="section-kicker">{copy.sectionKicker}</p>
+      <h2 className="section-title">{copy.sectionTitle}</h2>
 
       <motion.div
         initial={{ opacity: 0, y: 28 }}
@@ -85,10 +102,10 @@ function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) 
                 <Lock className="h-8 w-8" />
               </div>
               <p className="mt-5 text-sm font-semibold uppercase tracking-[0.22em] text-violet-500">
-                Locked
+                {copy.lockedKicker}
               </p>
               <p className="mx-auto mt-3 max-w-md text-balance text-xl font-semibold leading-8 text-purple-800 sm:text-2xl">
-                Finish the mini game to unlock this surprise.
+                {copy.lockedText}
               </p>
             </motion.div>
           ) : (
@@ -106,11 +123,11 @@ function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) 
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet-400 to-purple-500 px-8 py-3 text-base font-semibold text-white shadow-glow transition hover:from-violet-500 hover:to-purple-600 focus:outline-none focus:ring-4 focus:ring-violet-200"
               >
-                Open the Last Message
+                {copy.openButton}
                 <Sparkles className="h-5 w-5" />
               </motion.button>
               <p className="mx-auto mt-5 max-w-md text-sm font-semibold leading-6 text-purple-600">
-                This is the final stop of the trip.
+                {copy.finalStopNote}
               </p>
             </motion.div>
           )}
@@ -138,7 +155,7 @@ function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) 
                   <Gift className="h-7 w-7" />
                 </motion.div>
                 <p className="text-sm font-semibold uppercase tracking-[0.22em] text-violet-500">
-                  Final Message
+                  {copy.finalMessageLabel}
                 </p>
                 <h3 className="mt-3 text-balance text-3xl font-bold text-purple-800 sm:text-4xl">
                   {content.title}
@@ -157,7 +174,7 @@ function Surprise({ isLocked = false, finalSurprise, message, onRevealEnding }) 
                   </div>
                 </div>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
-                  {['Loved', 'Celebrated', 'Special'].map((label) => (
+                  {copy.badges.map((label) => (
                     <span
                       key={label}
                       className="inline-flex items-center gap-1.5 rounded-full border border-purple-200/80 bg-white/70 px-3 py-1.5 text-sm font-semibold text-violet-600"

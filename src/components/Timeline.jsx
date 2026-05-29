@@ -3,11 +3,16 @@ import { Gift, Heart, Smile, Sparkles } from 'lucide-react'
 
 const icons = [Heart, Sparkles, Smile, Gift]
 
-function Timeline({ items }) {
+const defaultCopy = {
+  kicker: 'Our Story',
+  title: 'Our Little Story',
+}
+
+function Timeline({ copy = defaultCopy, items }) {
   return (
     <section id="story" className="section-shell">
-      <p className="section-kicker">Our Story</p>
-      <h2 className="section-title">Our Little Story</h2>
+      <p className="section-kicker">{copy.kicker}</p>
+      <h2 className="section-title">{copy.title}</h2>
 
       <div className="relative mx-auto mt-12 max-w-3xl">
         <div className="absolute left-5 top-4 hidden h-[calc(100%-2rem)] w-px bg-gradient-to-b from-transparent via-purple-200 to-transparent sm:block" />
